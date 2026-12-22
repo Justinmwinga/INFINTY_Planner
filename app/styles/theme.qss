@@ -105,3 +105,68 @@ QWidget {
     color: #718074;
     font-size: 13px;
 }
+
+/* ==============================
+   TASK MANAGEMENT
+============================== */
+
+QStackedWidget {
+    background-color: #F7F5EF;
+}
+
+#tasks_view {
+    background-color: #F7F5EF;
+    color: #24352A;
+}
+
+/* Task action buttons */
+
+#tasks_view QPushButton {
+    background-color: #24352A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#tasks_view QPushButton:hover {
+    background-color: #3B5140;
+}
+
+#tasks_view QPushButton:pressed {
+    background-color: #17251C;
+}
+
+/* Task table */
+
+#tasks_view QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F7F9F5;
+    color: #24352A;
+    border: 1px solid #E2E8DE;
+    border-radius: 10px;
+    gridline-color: #E2E8DE;
+    selection-background-color: #DCE8D6;
+    selection-color: #24352A;
+    font-size: 13px;
+}
+
+#tasks_view QHeaderView::section {
+    background-color: #E8F1E4;
+    color: #24352A;
+    border: none;
+    border-bottom: 1px solid #D5E0D0;
+    padding: 12px;
+    font-weight: bold;
+}
+
+#tasks_view QTableWidget::item {
+    padding: 8px;
+}
+
+#tasks_view QTableWidget::item:selected {
+    background-color: #DCE8D6;
+    color: #24352A;
+}

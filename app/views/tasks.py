@@ -27,10 +27,15 @@ class TasksView(QWidget):
 
     def setup_ui(self):
         main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(30, 25, 30, 25)
         main_layout.setSpacing(16)
 
-        # Action buttons
+        # ==============================
+        # ACTION BUTTONS
+        # ==============================
+
         button_layout = QHBoxLayout()
+        button_layout.setSpacing(10)
 
         self.add_button = QPushButton("Add Task")
         self.edit_button = QPushButton("Edit Task")
@@ -53,28 +58,64 @@ class TasksView(QWidget):
 
         main_layout.addLayout(button_layout)
 
-        # Task table
+        # ==============================
+        # TASK TABLE
+        # ==============================
+
         self.task_table = QTableWidget(0, 5)
+
         self.task_table.setHorizontalHeaderLabels(
             ["ID", "Task", "Priority", "Due Date", "Status"]
         )
 
+        self.task_table.setAlternatingRowColors(True)
+        self.task_table.setShowGrid(False)
+        self.task_table.setMinimumHeight(400)
+
         self.task_table.setSelectionBehavior(
             QAbstractItemView.SelectionBehavior.SelectRows
         )
+
         self.task_table.setSelectionMode(
             QAbstractItemView.SelectionMode.SingleSelection
         )
+
         self.task_table.setEditTriggers(
             QAbstractItemView.EditTrigger.NoEditTriggers
         )
 
-        self.task_table.horizontalHeader().setSectionResizeMode(
+        # Table header configuration
+        header = self.task_table.horizontalHeader()
+
+        header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
+        )
+
+        header.setSectionResizeMode(
             1, QHeaderView.ResizeMode.Stretch
         )
+
+        header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.ResizeToContents
+        )
+
+        header.setSectionResizeMode(
+            3, QHeaderView.ResizeMode.ResizeToContents
+        )
+
+        header.setSectionResizeMode(
+            4, QHeaderView.ResizeMode.ResizeToContents
+        )
+
+        header.setMinimumHeight(42)
+
         self.task_table.verticalHeader().setVisible(False)
 
         main_layout.addWidget(self.task_table)
+
+    # ==============================
+    # LOAD TASKS
+    # ==============================
 
     def load_tasks(self):
         tasks = TaskService.get_all_tasks()
@@ -103,6 +144,10 @@ class TasksView(QWidget):
 
                 self.task_table.setItem(row, column, item)
 
+    # ==============================
+    # SELECT TASK
+    # ==============================
+
     def get_selected_task_id(self):
         row = self.task_table.currentRow()
 
@@ -114,15 +159,30 @@ class TasksView(QWidget):
             )
             return None
 
-        return int(self.task_table.item(row, 0).text())
+        task_item = self.task_table.item(row, 0)
+
+        if task_item is None:
+            return None
+
+        return int(task_item.text())
+
+    # ==============================
+    # ADD TASK
+    # ==============================
 
     def add_task(self):
-        dialog = TaskDialog(self)
+        dialog = TaskDialog(parent=self)
 
         if dialog.exec():
             task = dialog.get_task()
+
             TaskService.create_task(task)
+
             self.load_tasks()
+
+    # ==============================
+    # EDIT TASK
+    # ==============================
 
     def edit_task(self):
         task_id = self.get_selected_task_id()
@@ -138,6 +198,7 @@ class TasksView(QWidget):
                 "Task not found",
                 "The selected task could not be found.",
             )
+
             self.load_tasks()
             return
 
@@ -145,8 +206,14 @@ class TasksView(QWidget):
 
         if dialog.exec():
             updated_task = dialog.get_task()
+
             TaskService.update_task(updated_task)
+
             self.load_tasks()
+
+    # ==============================
+    # COMPLETE / REOPEN TASK
+    # ==============================
 
     def complete_task(self):
         task_id = self.get_selected_task_id()
@@ -157,11 +224,25 @@ class TasksView(QWidget):
         task = TaskService.get_task(task_id)
 
         if task is None:
+            QMessageBox.warning(
+                self,
+                "Task not found",
+                "The selected task could not be found.",
+            )
+
             self.load_tasks()
             return
 
-        TaskService.set_completed(task_id, not task.completed)
+        TaskService.set_completed(
+            task_id,
+            not task.completed,
+        )
+
         self.load_tasks()
+
+    # ==============================
+    # DELETE TASK
+    # ==============================
 
     def delete_task(self):
         task_id = self.get_selected_task_id()
@@ -179,4 +260,5 @@ class TasksView(QWidget):
 
         if confirmation == QMessageBox.StandardButton.Yes:
             TaskService.delete_task(task_id)
+
             self.load_tasks()
