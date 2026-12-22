@@ -1,0 +1,107 @@
+
+QMainWindow {
+    background-color: #F7F5EF;
+}
+
+QWidget {
+    font-family: "Inter", "Arial";
+    color: #24352A;
+}
+
+#sidebar {
+    background-color: #24352A;
+}
+
+#logo {
+    color: #E8F1E4;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#sidebar_subtitle {
+    color: #B7C9A8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#navigation_button {
+    color: #E8F1E4;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    padding: 13px 12px;
+    font-size: 14px;
+}
+
+#navigation_button:hover {
+    background-color: #3B5140;
+}
+
+#sidebar_footer {
+    color: #B7C9A8;
+    font-size: 11px;
+}
+
+#page_heading {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#page_description {
+    color: #718074;
+    font-size: 14px;
+}
+
+#section_heading {
+    color: #718074;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#empty_state,
+#placeholder_page {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8DE;
+    border-radius: 12px;
+    padding: 25px;
+    color: #718074;
+    font-size: 14px;
+}
+
+/* Dashboard statistics */
+
+#stat_card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8DE;
+    border-radius: 12px;
+}
+
+#stat_title {
+    color: #718074;
+    font-size: 12px;
+}
+
+#stat_value {
+    color: #24352A;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#stat_description {
+    color: #8A968B;
+    font-size: 11px;
+}
+
+/* Dashboard sections */
+
+#empty_state {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8DE;
+    border-radius: 12px;
+    padding: 20px;
+    color: #718074;
+    font-size: 13px;
+}
