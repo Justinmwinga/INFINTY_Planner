@@ -1,5 +1,4 @@
-
-from PySide6.QtCore import QDate
+from PySide6.QtCore import QDate, Qt
 from PySide6.QtWidgets import (
     QGridLayout,
     QLabel,
@@ -8,6 +7,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.components.stat_card import StatCard
+from app.services.task_service import TaskService
 
 
 class Dashboard(QWidget):
@@ -16,6 +16,7 @@ class Dashboard(QWidget):
     def __init__(self):
         super().__init__()
         self.setup_ui()
+        self.refresh()
 
     def setup_ui(self):
         layout = QVBoxLayout(self)
@@ -45,35 +46,34 @@ class Dashboard(QWidget):
         stats_layout = QGridLayout()
         stats_layout.setSpacing(15)
 
-        stats_layout.addWidget(
-            StatCard(
-                "Total tasks",
-                0,
-                "Tasks in your workspace",
-            ),
+        self.total_card = StatCard(
+            "Total tasks",
             0,
-            0,
+            "Tasks in your workspace",
         )
 
-        stats_layout.addWidget(
-            StatCard(
-                "Completed",
-                0,
-                "Tasks finished",
-            ),
+        self.pending_card = StatCard(
+            "Pending",
             0,
-            1,
+            "Tasks awaiting completion",
         )
 
-        stats_layout.addWidget(
-            StatCard(
-                "Overdue",
-                0,
-                "Tasks past their deadline",
-            ),
+        self.completed_card = StatCard(
+            "Completed",
             0,
-            2,
+            "Tasks finished",
         )
+
+        self.overdue_card = StatCard(
+            "Overdue",
+            0,
+            "Tasks past their deadline",
+        )
+
+        stats_layout.addWidget(self.total_card, 0, 0)
+        stats_layout.addWidget(self.pending_card, 0, 1)
+        stats_layout.addWidget(self.completed_card, 1, 0)
+        stats_layout.addWidget(self.overdue_card, 1, 1)
 
         layout.addLayout(stats_layout)
 
@@ -83,14 +83,58 @@ class Dashboard(QWidget):
 
         layout.addWidget(upcoming_title)
 
-        empty_state = QLabel(
-            "No upcoming tasks yet.\n"
-            "Your scheduled tasks will appear here."
-        )
+        self.upcoming_layout = QVBoxLayout()
+        self.upcoming_layout.setSpacing(10)
 
-        empty_state.setObjectName("empty_state")
-        empty_state.setMinimumHeight(120)
-
-        layout.addWidget(empty_state)
-
+        layout.addLayout(self.upcoming_layout)
         layout.addStretch()
+
+    def refresh(self):
+        """Refresh dashboard information from the database."""
+
+        stats = TaskService.get_dashboard_stats()
+
+        self.total_card.set_value(stats["total"])
+        self.pending_card.set_value(stats["pending"])
+        self.completed_card.set_value(stats["completed"])
+        self.overdue_card.set_value(stats["overdue"])
+
+        self.load_upcoming_tasks()
+
+    def load_upcoming_tasks(self):
+        """Display upcoming tasks from the database."""
+
+        while self.upcoming_layout.count():
+            item = self.upcoming_layout.takeAt(0)
+
+            widget = item.widget()
+
+            if widget is not None:
+                widget.deleteLater()
+
+        tasks = TaskService.get_upcoming_tasks()
+
+        if not tasks:
+            empty_state = QLabel(
+                "No upcoming tasks yet.\n"
+                "Your scheduled tasks will appear here."
+            )
+
+            empty_state.setObjectName("empty_state")
+            empty_state.setMinimumHeight(120)
+            empty_state.setAlignment(
+                Qt.AlignmentFlag.AlignCenter
+            )
+
+            self.upcoming_layout.addWidget(empty_state)
+            return
+
+        for task in tasks:
+            task_label = QLabel(
+                f"{task.title}  |  "
+                f"{task.due_date}  |  "
+                f"{task.priority}"
+            )
+
+            task_label.setObjectName("upcoming_task")
+            self.upcoming_layout.addWidget(task_label)

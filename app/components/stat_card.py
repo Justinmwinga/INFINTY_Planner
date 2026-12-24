@@ -1,4 +1,3 @@
-
 from PySide6.QtWidgets import (
     QFrame,
     QLabel,
@@ -22,13 +21,17 @@ class StatCard(QFrame):
         title_label = QLabel(title)
         title_label.setObjectName("stat_title")
 
-        value_label = QLabel(str(value))
-        value_label.setObjectName("stat_value")
+        self.value_label = QLabel(str(value))
+        self.value_label.setObjectName("stat_value")
 
         description_label = QLabel(description)
         description_label.setObjectName("stat_description")
 
         layout.addWidget(title_label)
-        layout.addWidget(value_label)
+        layout.addWidget(self.value_label)
         layout.addWidget(description_label)
         layout.addStretch()
+
+    def set_value(self, value):
+        """Update the displayed statistic."""
+        self.value_label.setText(str(value))

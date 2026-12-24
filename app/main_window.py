@@ -107,5 +107,8 @@ class MainWindow(QMainWindow):
         if page_name not in self.page_indexes:
             return
 
+        if page_name == "Dashboard":
+            self.dashboard.refresh()
+
         page_index = self.page_indexes[page_name]
         self.pages.setCurrentIndex(page_index)

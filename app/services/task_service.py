@@ -90,6 +90,68 @@ class TaskService:
         return TaskService._row_to_task(row)
 
     @staticmethod
+    def get_dashboard_stats() -> dict[str, int]:
+        """Retrieve task statistics for the dashboard."""
+
+        from datetime import date
+
+        today = date.today().isoformat()
+
+        with closing(get_connection()) as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    COUNT(*) AS total,
+                    COALESCE(SUM(
+                        CASE WHEN completed = 0
+                        THEN 1 ELSE 0 END
+                    ), 0) AS pending,
+                    COALESCE(SUM(
+                        CASE WHEN completed = 1
+                        THEN 1 ELSE 0 END
+                    ), 0) AS completed,
+                    COALESCE(SUM(
+                        CASE WHEN completed = 0
+                        AND due_date IS NOT NULL
+                        AND due_date < ?
+                        THEN 1 ELSE 0 END
+                    ), 0) AS overdue
+                FROM tasks
+                """,
+                (today,),
+            ).fetchone()
+
+        return dict(row)
+
+    @staticmethod
+    def get_upcoming_tasks(limit: int = 5) -> list[Task]:
+        """Retrieve pending tasks due today or in the future."""
+
+        from datetime import date
+
+        today = date.today().isoformat()
+
+        with closing(get_connection()) as connection:
+            rows = connection.execute(
+                """
+                SELECT *
+                FROM tasks
+                WHERE completed = 0
+                AND due_date IS NOT NULL
+                AND due_date >= ?
+                ORDER BY due_date ASC, id DESC
+                LIMIT ?
+                """,
+                (today, limit),
+            ).fetchall()
+
+        return [
+            TaskService._row_to_task(row)
+            for row in rows
+        ]
+
+
+    @staticmethod
     def update_task(task: Task) -> bool:
         """Update an existing task."""
 
