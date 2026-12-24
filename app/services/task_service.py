@@ -75,6 +75,38 @@ class TaskService:
         ]
 
     @staticmethod
+    def get_tasks_for_date_range(
+        start_date: str,
+        end_date: str,
+    ) -> list[Task]:
+        """Retrieve tasks scheduled within an inclusive date range."""
+
+        from datetime import date
+
+        start = date.fromisoformat(start_date)
+        end = date.fromisoformat(end_date)
+
+        if start > end:
+            raise ValueError("Start date cannot be after end date.")
+
+        with closing(get_connection()) as connection:
+            rows = connection.execute(
+                """
+                SELECT *
+                FROM tasks
+                WHERE due_date BETWEEN ? AND ?
+                ORDER BY due_date ASC, completed ASC, id DESC
+                """,
+                (start_date, end_date),
+            ).fetchall()
+
+        return [
+            TaskService._row_to_task(row)
+            for row in rows
+        ]
+
+
+    @staticmethod
     def get_task(task_id: int) -> Task | None:
         """Retrieve one task using its database ID."""
 

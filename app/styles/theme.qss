@@ -170,3 +170,127 @@ QStackedWidget {
     background-color: #DCE8D6;
     color: #24352A;
 }
+
+/* ==============================
+   WEEKLY PLANNER
+============================== */
+
+#planner_view {
+    background-color: #F7F5EF;
+    color: #24352A;
+}
+
+#planner_view QPushButton {
+    background-color: #24352A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#planner_view QPushButton:hover {
+    background-color: #3B5140;
+}
+
+#planner_day {
+    background-color: #FFFFFF;
+    color: #24352A;
+    border: 1px solid #E2E8DE;
+    border-radius: 10px;
+}
+
+#planner_day QLabel {
+    color: #24352A;
+    background-color: transparent;
+    font-size: 12px;
+}
+
+#planner_day QScrollArea {
+    background-color: transparent;
+    border: none;
+}
+
+#planner_day QScrollArea QWidget {
+    background-color: transparent;
+}
+
+#planner_day QPushButton {
+    background-color: #E8F1E4;
+    color: #24352A;
+    border: 1px solid #D5E0D0;
+    border-radius: 7px;
+    padding: 7px;
+    font-size: 11px;
+    font-weight: normal;
+    text-align: left;
+}
+
+#planner_day QPushButton:hover {
+    background-color: #B7C9A8;
+}
+
+/* ==============================
+   TASK DIALOG
+============================== */
+
+QDialog {
+    background-color: #F7F5EF;
+    color: #24352A;
+}
+
+QDialog QLabel {
+    color: #24352A;
+    background-color: transparent;
+}
+
+QDialog QLineEdit,
+QDialog QTextEdit,
+QDialog QComboBox,
+QDialog QDateEdit {
+    background-color: #FFFFFF;
+    color: #24352A;
+    border: 1px solid #D5E0D0;
+    border-radius: 6px;
+    padding: 8px;
+    selection-background-color: #B7C9A8;
+    selection-color: #24352A;
+}
+
+QDialog QLineEdit:focus,
+QDialog QTextEdit:focus,
+QDialog QComboBox:focus,
+QDialog QDateEdit:focus {
+    border: 1px solid #3B5140;
+}
+
+QDialog QCheckBox {
+    color: #24352A;
+    spacing: 8px;
+}
+
+QDialog QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #24352A;
+    selection-background-color: #DCE8D6;
+    selection-color: #24352A;
+}
+
+QDialog QDialogButtonBox QPushButton {
+    background-color: #24352A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-weight: bold;
+}
+
+QDialog QDialogButtonBox QPushButton:hover {
+    background-color: #3B5140;
+}
+
+QDialog QCalendarWidget {
+    background-color: #FFFFFF;
+    color: #24352A;
+}

@@ -84,7 +84,7 @@ INFINTY_Planner/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Justinmwinga/INFINTY_Planner.git
 cd INFINTY_Planner
 ```
 

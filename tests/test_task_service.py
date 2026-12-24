@@ -110,5 +110,49 @@ class TestTaskService(unittest.TestCase):
         self.assertNotIn(overdue_task.task_id, upcoming_ids)
 
 
+    def test_get_tasks_for_date_range(self):
+        today = date.today()
+
+        start_date = today.isoformat()
+        end_date = (today + timedelta(days=7)).isoformat()
+
+        first_task = self.create_test_task(
+            title="Planner task one",
+            due_date=start_date,
+        )
+
+        second_task = self.create_test_task(
+            title="Planner task two",
+            due_date=end_date,
+        )
+
+        outside_task = self.create_test_task(
+            title="Outside planner range",
+            due_date=(today + timedelta(days=8)).isoformat(),
+        )
+
+        tasks = TaskService.get_tasks_for_date_range(
+            start_date,
+            end_date,
+        )
+
+        task_ids = {task.task_id for task in tasks}
+
+        self.assertIn(first_task.task_id, task_ids)
+        self.assertIn(second_task.task_id, task_ids)
+        self.assertNotIn(outside_task.task_id, task_ids)
+
+    def test_get_tasks_for_date_range_rejects_invalid_range(self):
+        today = date.today()
+
+        start_date = (today + timedelta(days=7)).isoformat()
+        end_date = today.isoformat()
+
+        with self.assertRaises(ValueError):
+            TaskService.get_tasks_for_date_range(
+                start_date,
+                end_date,
+            )
+
 if __name__ == "__main__":
     unittest.main()

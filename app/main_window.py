@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
 
 from app.components.sidebar import Sidebar
 from app.views.dashboard import Dashboard
+from app.views.planner import PlannerView
 from app.views.tasks import TasksView
 
 
@@ -62,9 +63,12 @@ class MainWindow(QMainWindow):
         self.tasks_view = TasksView()
         self.add_page("Tasks", self.tasks_view)
 
+        # Planner
+        self.planner_view = PlannerView()
+        self.add_page("Planner", self.planner_view)
+
         # Placeholder pages for future development
         for page_name in [
-            "Planner",
             "Projects",
             "Goals",
             "Notes",
@@ -109,6 +113,9 @@ class MainWindow(QMainWindow):
 
         if page_name == "Dashboard":
             self.dashboard.refresh()
+
+        elif page_name == "Planner":
+            self.planner_view.refresh()
 
         page_index = self.page_indexes[page_name]
         self.pages.setCurrentIndex(page_index)
