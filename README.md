@@ -13,6 +13,15 @@ INFINTY Planner aims to provide a simple, organised workspace for managing daily
 - Modular application structure.
 - Cream, sage, and dark green visual theme.
 
+### Weekly Planner
+- View tasks by due date across a seven-day week.
+- Move between previous, current and next weeks.
+- Add and edit tasks from the Planner.
+
+### Dashboard
+- Live counts of total, pending, completed and overdue tasks.
+- List of upcoming tasks.
+
 ### Task Management
 - Create new tasks.
 - View all saved tasks.
@@ -116,26 +125,24 @@ The SQLite database is initialized locally by the application.
 |---|---|
 | Development environment | Complete |
 | Application shell | Complete |
-| Dashboard interface | Initial implementation |
+| Dashboard interface | Implemented with live statistics |
 | SQLite database | Complete |
 | Task model | Complete |
 | Task service (CRUD) | Complete |
 | Task management interface | Implemented and manually tested |
-| Planner | Pending |
+| Planner | Implemented |
 | Projects | Pending |
 | Goals | Pending |
 | Notes | Pending |
 
 ## Planned Development
 
-1. Improve dashboard with live database statistics.
-2. Develop the Planner module.
-3. Develop project management.
-4. Develop goal tracking.
-5. Develop notes management.
-6. Add application-wide search and filtering.
-7. Improve user experience and interface consistency.
-8. Add automated tests and package the application.
+1. Develop project management.
+2. Develop goal tracking.
+3. Develop notes management.
+4. Add application-wide search and filtering.
+5. Improve user experience and interface consistency.
+6. Expand automated tests and package the application.
 
 ## Project Philosophy
 
