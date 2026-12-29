@@ -1,4 +1,3 @@
-
 # INFINTY Planner
 
 A desktop productivity and task management application built with Python and PySide6.
@@ -152,3 +151,7 @@ INFINTY Planner is being developed incrementally, with an emphasis on:
 
 **Project:** INFINTY Planner  
 **Status:** Active Development
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
